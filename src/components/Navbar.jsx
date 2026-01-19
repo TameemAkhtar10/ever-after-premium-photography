@@ -13,7 +13,7 @@ const Navbar = () => {
     return (
         <div className='fixed w-full bg-white/90 backdrop-blur-md z-50 shadow-sm overflow-hidden'>
             <div className="w-full px-4">
-                <div className="flex items-center justify-between lg:px-12  h-16 md:h-20 ">
+                <div className="flex items-center justify-between px-2 lg:px-12  h-16 md:h-20 ">
                     <div className='text-3xl font-playfair font-bold text-gradient-gold cursor-pointer'
                     onClick={()=> {
                         scrolltosection('home')
@@ -21,7 +21,7 @@ const Navbar = () => {
                     >
                         EVER-AFTER
                     </div>
-                    <div className='hidden md:flex space-x-8'>
+                    <div className='hidden md:flex space-x-8 lg:space-x-12 lg:text-lg'>
                         {navLinks.map((link) => {
                             return <button
                                 className={`nav-link relative text-charcoal hover:text-gold font-medium transition duration-200 cursor-pointer ${activeLink === link.id ? 'active' : ''} `}
