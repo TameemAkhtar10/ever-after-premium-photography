@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { navLinks } from '../assets/assets'
+import { navLinks } from '../assets/assets' // Apna navLinks array import karo
 import { FaBars, FaXmark } from 'react-icons/fa6'
 import { scrolltosection } from '../assets/utils/Scrolltosection'
 
@@ -7,16 +7,15 @@ const Navbar = () => {
     const [activeLink, setactiveLink] = useState('home')
     const [ismobilemenuopen, setismobilemenuopen] = useState(false)
 
-    // Helper function taaki code repeat na ho
     const handleNavClick = (id) => {
         setactiveLink(id);
         scrolltosection(id);
-        setismobilemenuopen(false); // Mobile menu band karne ke liye
+        setismobilemenuopen(false);
     }
 
     return (
         <nav className='fixed w-full bg-white/90 backdrop-blur-md z-[999] shadow-sm'>
-            <div className="container mx-auto p-4">
+            <div className="container mx-auto p-4 max-w-7xl">
                 <div className="flex items-center justify-between">
                     {/* Logo */}
                     <div 
@@ -58,8 +57,8 @@ const Navbar = () => {
                     </button>
                 </div>
 
-                {/* Mobile Menu - Fixed and Improved */}
-                <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out
+                {/* Mobile Menu - FULLY FIXED */}
+                <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out mobile-menu-container
                     ${ismobilemenuopen ? 'max-h-[500px] opacity-100 mt-4' : 'max-h-0 opacity-0'}`}
                 >
                     <div className='flex flex-col space-y-4 pb-6'>
@@ -67,14 +66,14 @@ const Navbar = () => {
                             <button 
                                 key={link.id} 
                                 onClick={() => handleNavClick(link.id)}
-                                className='text-charcoal hover:text-gold font-medium text-left p-2 w-full border-b border-gray-100'
+                                className='text-charcoal hover:text-gold font-medium text-left p-3 w-full border-b border-gray-100 hover:bg-gray-50 rounded-lg'
                             >
                                 {link.label}
                             </button>
                         ))}
                         <button 
                             onClick={() => handleNavClick('contact')}
-                            className='bg-gradient-gold text-white py-3 px-6 rounded-full font-medium text-center mt-4 active:scale-95 transition-transform'
+                            className='bg-gradient-gold text-white py-3 px-6 rounded-full font-medium text-center mt-4 active:scale-95 transition-transform mobile-menu-btn'
                         >
                             Book a Session
                         </button>
