@@ -15,9 +15,9 @@ const Navbar = () => {
             <div className="container mx-auto p-4">
                 <div className="flex items-center justify-between">
                     <div className='text-3xl font-playfair font-bold text-gradient-gold cursor-pointer'
-                    onClick={()=> {
-                        scrolltosection('home')
-                    }}
+                        onClick={() => {
+                            scrolltosection('home')
+                        }}
                     >
                         EVER-AFTER
                     </div>
@@ -36,11 +36,11 @@ const Navbar = () => {
                         })}
                     </div>
                     <div className='hidden md:block'>
-                        <button 
-                        className='bg-gradient-gold text-white py-3 px-6 rounded-full font-medium hover:shadow-lg transition duration-200 cursor-pointer'
-                        onClick={()=> {
-                            scrolltosection('contact')
-                        }}>Book a Session </button>
+                        <button
+                            className='bg-gradient-gold text-white py-3 px-6 rounded-full font-medium hover:shadow-lg transition duration-200 cursor-pointer'
+                            onClick={() => {
+                                scrolltosection('contact')
+                            }}>Book a Session </button>
                     </div>
                     <button
                         className="md:hidden text-charcoal"
@@ -52,24 +52,25 @@ const Navbar = () => {
                             <FaBars className="text-xl" />
                         )}
                     </button>
-                            </div>
-                        <div className={`${ismobilemenuopen ? 'block' : 'hidden '} md:hidden mt-4 pb-4 `}>
-                        <div className='flex flex-col space-y-6'>
-                            {navLinks.map((link)=> {
-                                return <button key={link.id} 
-                                onClick={()=> {
-                                     setismobilemenuopen(!ismobilemenuopen)
-                                    
-                                }}
-                                className='text-charcoal hover:text-gold font-medium text-left'>
+                </div>
+                <div className={`${ismobilemenuopen ? 'block' : 'hidden '} md:hidden mt-4 pb-4 `}>
+                    <div className='flex flex-col space-y-6'>
+                        {navLinks.map((link) => {
+                            return (
+                                <button
+                                    key={link.id}
+                                    onClick={() => {
+                                        scrolltosection(link.id); // <-- Yeh missing tha!
+                                        setismobilemenuopen(false); // Menu band karo
+                                        setactiveLink(link.id); // Active link set karo
+                                    }}
+                                    className='text-charcoal hover:text-gold font-medium text-left'
+                                >
                                     {link.label}
                                 </button>
-                            })}
-                            <button onClick={()=> {
-                                scrolltosection('contact')
-                                setismobilemenuopen(false)
-                            }} className='bg-gradient-gold text-white py-3 px-6 rounded-full font-medium text-center mt-3'>Book a Session </button>
-                        </div>
+                            )
+                        })}
+                    </div>
                 </div>
             </div>
         </div>
