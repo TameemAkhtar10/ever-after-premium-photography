@@ -5,6 +5,10 @@
 *{
   text-transform: capitalize;
 }
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
 /* Custom CSS */
 :root {
   --gold: #FFD166;
