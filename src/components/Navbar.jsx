@@ -21,7 +21,7 @@ const Navbar = () => {
                     >
                         EVER-AFTER
                     </div>
-                    <div className='hidden md:flex space-x-8 lg:space-x-12 lg:text-lg'>
+                    <div className='hidden md:flex space-x-8 lg:space-x-6'>
                         {navLinks.map((link) => {
                             return <button
                                 className={`nav-link relative text-charcoal hover:text-gold font-medium transition duration-200 cursor-pointer ${activeLink === link.id ? 'active' : ''} `}

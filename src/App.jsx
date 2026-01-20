@@ -6,6 +6,9 @@ import Stats from './components/Stats'
 import Portfolio from './components/Portfolio'
 import About from './components/About'
 import Service from './components/Service'
+import Pricing from './components/Pricing'
+import Testimonial from './components/Testimonial'
+import Contact from './components/Contact'
 const App = () => {
     useEffect(() => {
         AOS.init({
@@ -32,6 +35,9 @@ const App = () => {
             <Portfolio />
             <About />
             <Service />
+            <Pricing />
+            <Testimonial />
+            <Contact />
         </div>
     )
 }

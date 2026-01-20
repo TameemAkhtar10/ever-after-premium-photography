@@ -8,8 +8,7 @@ const Hero = () => {
             <div className='relative  h-screen flex items-center'>
                 <div className='absolute inset-0 z-0 hero-bg'>
                     <img src={assets.bgImg} className='h-full w-full object-cover' alt="" />
-                    <div className='absolute inset-0 bg-gradient-t-r from-charcoal/70 to-charcoal/50'>
-
+                    <div className='absolute inset-0 bg-gradient-to-r from-charcoal/70 to-charcoal/50'>
                     </div>
                 </div>
                 <div className='container mx-auto px-4 sm:px-6 md:pz-8 lg:px-8 relative  z-10'>
